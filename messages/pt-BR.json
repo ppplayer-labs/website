@@ -306,26 +306,26 @@
     "android": {
       "name": "Android",
       "label": "Android",
-      "desc": "Disponível no Google Play para celulares e tablets Android.",
+      "desc": "APK v4.0.3 assinado e sem anúncios no GitHub Releases e Google Play (loja com ciclo independente).",
       "badge": "Google Play"
     },
     "windows": {
       "name": "Windows",
       "label": "Windows 10+​",
-      "desc": "Baixe para Windows 10 ou superior através da Microsoft Store.",
+      "desc": "Distribuído pela Microsoft Store para Windows 10/11 x64 (atualizações da loja seguem ciclo independente).",
       "badge": "Microsoft Store"
     },
     "macos": {
       "name": "macOS​",
       "label": "Mac",
-      "desc": "Download direto para macOS (Apple Silicon / arm64).",
+      "desc": "Download direto v4.0.3 assinado e notarizado pela Apple para Apple Silicon (arm64).",
       "badge": "Download Direto"
     },
     "linux": {
       "name": "Linux",
       "label": "Linux",
-      "desc": "Download direto experimental para Linux. A aceleração de hardware pode variar.",
-      "badge": "Experimental​"
+      "desc": "Pacote .deb v4.0.3 (recomendado no Ubuntu 24.04+ com perfil AppArmor), AppImage FUSE3, .tar.gz portátil e Snap Store.",
+      "badge": "GitHub Release"
     }
   },
   "changelog": {
@@ -611,7 +611,7 @@
     "output": "Escolha AirPlay no iPhone ou Mac. Cast e DLNA aceitam mídia compatível.",
     "queue": "Fila em painel redimensionável no desktop e folha no celular.",
     "pause": "A pausa pela tela bloqueada ou Central de Controle do iPhone é respeitada.",
-    "note": "O PPPlayer 4.0.0 foi lançado oficialmente. A reprodução do YouTube em segundo plano no Android não é suportada nesta versão.",
+    "note": "O PPPlayer 4.0.3 foi lançado oficialmente no GitHub Releases (sem anúncios). As lojas Microsoft Store, Snap Store e Google Play atualizam de forma independente. A reprodução do YouTube em segundo plano no Android continua não suportada nesta versão.",
     "localTitle": "Música Local",
     "outputTitle": "Reproduzir em",
     "queueTitle": "FILA",

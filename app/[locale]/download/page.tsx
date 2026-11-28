@@ -3,6 +3,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PlatformsSection from '@/components/sections/PlatformsSection'
 import PlatformCardsSection from '@/components/sections/PlatformCardsSection'
+import ReleaseVerificationSection from '@/components/sections/ReleaseVerificationSection'
 import DownloadCTA from '@/components/sections/DownloadCTA'
 import { SpotlightText } from '@/components/ui/SpotlightText'
 
@@ -66,6 +67,9 @@ export default async function DownloadPage({ params }: { params: Promise<{ local
 
         {/* Platform cards */}
         <PlatformCardsSection />
+
+        {/* Verified v4.0.3 Direct Downloads, SHA-256 & Linux/Store Guidance */}
+        <ReleaseVerificationSection locale={locale} />
 
         {/* Visual composition */}
         <PlatformsSection />
