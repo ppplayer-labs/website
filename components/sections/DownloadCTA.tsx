@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { SpotlightButton } from '@/components/ui/SpotlightButton'
 import { SpotlightText } from '@/components/ui/SpotlightText'
 import { SpotlightLogo } from '@/components/ui/SpotlightLogo'
-import { LATEST_RELEASE_VERSION, PLATFORMS, getPlatformOptions } from '@/lib/constants'
+import { PLATFORMS, getPlatformOptions } from '@/lib/constants'
 import { DownloadOptionsModal } from '@/components/ui/DownloadOptionsModal'
 import { Link } from '@/i18n/routing'
 import { Monitor, Smartphone, Apple, Laptop, Terminal, Copy, Check } from 'lucide-react'
@@ -122,7 +122,7 @@ export default function DownloadCTA() {
                 >
                   
                   <div className="mb-8">
-                    <p className="mb-4 text-sm text-slate-300">PPPlayer {LATEST_RELEASE_VERSION} · <Link href="/blog/release-status" className="underline hover:text-white transition-colors">{t('reqTitle', { platform: activePlatform.name })}</Link></p>
+                    <p className="mb-4 text-sm text-slate-300">{activePlatform.releaseChannelLabel} · <Link href="/blog/release-status" className="underline hover:text-white transition-colors">{t('reqTitle', { platform: activePlatform.name })}</Link></p>
                     <h3 className="text-2xl md:text-3xl font-bold tracking-tight mb-2">
                       {t('reqTitle', { platform: activePlatform.name })}
                     </h3>
@@ -181,6 +181,9 @@ export default function DownloadCTA() {
 
                   {activePlatform.installCommand && (
                     <div className="mt-6 flex flex-col items-center w-full max-w-sm">
+                      <span className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-2">
+                        Snap Store CLI (independent store channel)
+                      </span>
                       <div className="w-full bg-white/[0.04] border border-white/10 rounded-2xl p-3 flex items-center justify-between font-mono text-xs text-white/90">
                         <div className="flex items-center gap-2.5 overflow-x-auto mr-2 min-w-0">
                           <Terminal className="w-4 h-4 text-emerald-400 flex-shrink-0" />

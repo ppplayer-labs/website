@@ -22,19 +22,22 @@ export default function PlatformCardsSection() {
       id: 'macos',
       icon: <Apple className="w-10 h-10 text-white" strokeWidth={1.5} />,
       name: t('macos.name'),
-      label: t('macos.label'),
+      label: `${t('macos.label')} · arm64`,
       description: t('macos.desc'),
-      badge: t('macos.badge'),
+      badge: 'DMG (v4.0.3)',
       href: DOWNLOAD_LINKS.macos,
       color: 'rgba(255, 255, 255, 0.1)',
       gradient: 'from-white/10 to-transparent',
       isAvailable: true,
+      secondaryHref: DOWNLOAD_LINKS.macosZip,
+      secondaryBadge: 'ZIP (v4.0.3)',
+      secondaryIsAvailable: true,
     },
     {
       id: 'windows',
       icon: <Monitor className="w-10 h-10 text-white" strokeWidth={1.5} />,
       name: t('windows.name'),
-      label: t('windows.label'),
+      label: `${t('windows.label')} · x64`,
       description: t('windows.desc'),
       badge: t('windows.badge'),
       href: DOWNLOAD_LINKS.windows,
@@ -58,34 +61,37 @@ export default function PlatformCardsSection() {
       id: 'android',
       icon: <Smartphone className="w-10 h-10 text-white" strokeWidth={1.5} />,
       name: t('android.name'),
-      label: t('android.label'),
+      label: `${t('android.label')} · ARM64 / x86_64`,
       description: t('android.desc'),
-      badge: t('android.badge'),
-      href: DOWNLOAD_LINKS.android,
+      badge: 'APK (v4.0.3)',
+      href: DOWNLOAD_LINKS.androidApk,
       color: 'rgba(34, 197, 94, 0.1)',
       gradient: 'from-green-500/10 to-transparent',
       isAvailable: true,
-      secondaryHref: DOWNLOAD_LINKS.androidApk,
-      secondaryBadge: 'APK',
+      secondaryHref: DOWNLOAD_LINKS.android,
+      secondaryBadge: t('android.badge'),
       secondaryIsAvailable: true,
     },
     {
       id: 'linux',
       icon: <Laptop className="w-10 h-10 text-white" strokeWidth={1.5} />,
       name: t('linux.name'),
-      label: t('linux.label'),
+      label: `${t('linux.label')} · x86_64`,
       description: t('linux.desc'),
-      badge: 'Snap Store',
-      href: DOWNLOAD_LINKS.linuxSnap,
+      badge: '.deb (v4.0.3)',
+      href: DOWNLOAD_LINKS.linuxDeb,
       color: 'rgba(234, 179, 8, 0.1)',
       gradient: 'from-yellow-500/10 to-transparent',
       isAvailable: true,
       secondaryHref: DOWNLOAD_LINKS.linuxAppImage,
       secondaryBadge: 'AppImage',
       secondaryIsAvailable: true,
-      tertiaryHref: DOWNLOAD_LINKS.linuxDeb,
-      tertiaryBadge: '.deb',
+      tertiaryHref: DOWNLOAD_LINKS.linuxTarGz,
+      tertiaryBadge: '.tar.gz',
       tertiaryIsAvailable: true,
+      quaternaryHref: DOWNLOAD_LINKS.linuxSnap,
+      quaternaryBadge: 'Snap Store',
+      quaternaryIsAvailable: true,
       installCommand: DOWNLOAD_LINKS.linuxSnapCmd,
     },
   ];
@@ -196,8 +202,25 @@ export default function PlatformCardsSection() {
                             </span>
                           )}
                         </span>
-                        <svg className="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg className="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                      </span>
+                    )}
+
+                    {platform.quaternaryHref && platform.quaternaryBadge && (
+                      <span
+                        className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 text-sm font-medium transition-all duration-300 pointer-events-none shadow-sm ${
+                          platform.quaternaryIsAvailable === false
+                            ? 'bg-white/5 text-white/50'
+                            : 'bg-white/5 text-white/80 group-hover:bg-white/10 group-hover:text-white'
+                        }`}
+                      >
+                        <span className="flex items-center gap-1.5">
+                          {platform.quaternaryBadge}
+                        </span>
+                        <svg className="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                         </svg>
                       </span>
                     )}

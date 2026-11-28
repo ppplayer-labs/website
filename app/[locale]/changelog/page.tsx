@@ -49,12 +49,12 @@ export default async function ChangelogPage({ params }: { params: Promise<{ loca
 
           <div className="relative border-l border-white/10 ml-4 md:ml-8 space-y-24">
 
-            {/* Version 4.0.2 */}
+            {/* Version 4.0.3 */}
             <div className="relative pl-8 md:pl-16 mb-24">
               <div className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-red-500 ring-4 ring-red-500/20" />
               <div className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-6 mb-6">
                 <h2 className="text-2xl font-bold text-white tracking-tight">v{LATEST_RELEASE_VERSION}</h2>
-                <span className="text-slate-400 font-medium">November 23, 2026</span>
+                <span className="text-slate-400 font-medium">November 28, 2026</span>
                 <a
                   href={LATEST_RELEASE_URL}
                   target="_blank"
@@ -62,6 +62,76 @@ export default async function ChangelogPage({ params }: { params: Promise<{ loca
                   className="text-xs font-semibold text-red-400 hover:text-red-300 underline transition-colors"
                 >
                   GitHub Release {LATEST_RELEASE_TAG}
+                </a>
+              </div>
+
+              <p className="text-slate-300 text-lg mb-10 leading-relaxed max-w-2xl">
+                Major Flutter desktop CPU and memory optimizations, hosted Chromium 0.5.8 with efficient hidden and minimized video rendering, mini-video reliability and accessibility fixes, FUSE3/libmpv Linux portability with AppArmor guidance, and a completely ads-free release.
+              </p>
+
+              <div className="space-y-10">
+                <div>
+                  <h3 className="text-white text-xs font-semibold uppercase tracking-widest mb-5">{t('v2_0_1.added')}</h3>
+                  <ul className="space-y-6">
+                    <li className="flex gap-4">
+                      <span className="text-emerald-400 mt-0.5">✦</span>
+                      <div>
+                        <strong className="block text-white mb-1">Flutter CPU &amp; Memory Optimizations</strong>
+                        <span className="text-slate-400 text-sm leading-relaxed block max-w-lg">Eliminated unnecessary idle 60 FPS animations on Home, Settings, and Library (0.0% idle CPU on Linux Wayland/X11 and 0.05% on Windows), narrowed playerProvider rebuild scopes, preserved the bounded 80 MB / 300-entry Home artwork cache, and added 60-second idle paused Chromium browser reclamation with transparent resume and seek.</span>
+                      </div>
+                    </li>
+                    <li className="flex gap-4">
+                      <span className="text-emerald-400 mt-0.5">✦</span>
+                      <div>
+                        <strong className="block text-white mb-1">Chromium 0.5.8 &amp; Efficient Hidden/Minimized Video Rendering</strong>
+                        <span className="text-slate-400 text-sm leading-relaxed block max-w-lg">Upgraded to hosted flutter_chromium_webview 0.5.8 with Linux off-screen CEF rendering suspension via SetWindowlessFrameRate(1) and texture-frame publication gating (without WasHidden), plus automatic GTK minimize throttling — cutting CPU by up to 88% when hidden and 96% when minimized while preserving uninterrupted audio playback.</span>
+                      </div>
+                    </li>
+                    <li className="flex gap-4">
+                      <span className="text-emerald-400 mt-0.5">✦</span>
+                      <div>
+                        <strong className="block text-white mb-1">Linux Portability, Bundled libmpv &amp; AppArmor Guidance</strong>
+                        <span className="text-slate-400 text-sm leading-relaxed block max-w-lg">Switched AppImage to FUSE3 (no libfuse2 required), bundled portable libmpv.so.2 in both AppImage and portable .tar.gz archives, hardened root-owned .deb packaging with a narrowly scoped /etc/apparmor.d/ppplayer userns profile (recommended on Ubuntu 24.04+/26.04), and added non-destructive sandbox preflight diagnostics.</span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 className="text-white text-xs font-semibold uppercase tracking-widest mb-5">{t('v2_0_0.fixed')}</h3>
+                  <ul className="space-y-6">
+                    <li className="flex gap-4">
+                      <span className="text-amber-400 mt-0.5">●</span>
+                      <div>
+                        <strong className="block text-white mb-1">Mini-Video Reliability &amp; Keyboard Focus Accessibility</strong>
+                        <span className="text-slate-400 text-sm leading-relaxed block max-w-lg">Retained the last valid video frame buffer across suspended transitions for flicker-free rapid Hide/Show recovery (verified over 100 rapid toggle cycles), and added ExcludeFocus alongside IgnorePointer and ExcludeSemantics so hidden mini-video surfaces never steal keyboard focus.</span>
+                      </div>
+                    </li>
+                    <li className="flex gap-4">
+                      <span className="text-amber-400 mt-0.5">●</span>
+                      <div>
+                        <strong className="block text-white mb-1">Ads-Free Release &amp; Independent Store Channels</strong>
+                        <span className="text-slate-400 text-sm leading-relaxed block max-w-lg">Ships completely ads-free across macOS (ARM64 signed &amp; Apple notarized), Linux (.deb, FUSE3 AppImage, portable .tar.gz), and Android (signed APK). Microsoft Store and Snap Store updates are tracked independently after each Store certification completes.</span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Version 4.0.2 */}
+            <div className="relative pl-8 md:pl-16 mb-24">
+              <div className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-white/20" />
+              <div className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-6 mb-6">
+                <h2 className="text-2xl font-bold text-white tracking-tight opacity-70">v4.0.2</h2>
+                <span className="text-slate-500 font-medium">November 23, 2026</span>
+                <a
+                  href="https://github.com/ppplayer-labs/app/releases/tag/v4.0.2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-semibold text-slate-400 hover:text-white underline transition-colors"
+                >
+                  GitHub Release v4.0.2
                 </a>
               </div>
 

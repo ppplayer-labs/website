@@ -306,26 +306,26 @@
     "android": {
       "name": "Android",
       "label": "Android",
-      "desc": "Available on Google Play for Android phones and tablets.",
+      "desc": "Signed v4.0.3 ads-free APK on GitHub Releases and Google Play (store channel independent).",
       "badge": "Google Play"
     },
     "windows": {
       "name": "Windows",
       "label": "Windows 10+",
-      "desc": "Download for Windows 10 and later from the Microsoft Store.",
+      "desc": "Distributed on the Microsoft Store for Windows 10/11 x64 (Store updates publish independently).",
       "badge": "Microsoft Store"
     },
     "macos": {
       "name": "macOS",
       "label": "Mac",
-      "desc": "Direct download for macOS (Apple Silicon / arm64).",
+      "desc": "Signed & Apple-notarized v4.0.3 direct download for Apple Silicon (arm64).",
       "badge": "Direct Download"
     },
     "linux": {
       "name": "Linux",
       "label": "Linux",
-      "desc": "Experimental direct download for Linux. Hardware acceleration may vary.",
-      "badge": "Experimental"
+      "desc": "v4.0.3 .deb (recommended on Ubuntu 24.04+ with AppArmor profile), FUSE3 AppImage, portable .tar.gz, and Snap Store.",
+      "badge": "GitHub Release"
     }
   },
   "changelog": {
@@ -611,7 +611,7 @@
     "output": "Choose AirPlay on iPhone or Mac. Cast and DLNA support compatible media.",
     "queue": "Resizable desktop queue panel and mobile queue sheet.",
     "pause": "Pause from the iPhone lock screen or Control Center stays paused.",
-    "note": "PPPlayer 4.0.2 is officially released (temporarily ads-free). Background YouTube playback on Android remains unsupported in this version.",
+    "note": "PPPlayer 4.0.3 is officially released on GitHub Releases (ads-free). Microsoft Store, Snap Store, and Google Play updates roll out independently. Background YouTube playback on Android remains unsupported in this version.",
     "localTitle": "Local Music",
     "outputTitle": "Play On",
     "queueTitle": "QUEUE",

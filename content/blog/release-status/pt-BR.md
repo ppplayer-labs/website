@@ -1,35 +1,42 @@
 ---
-title: "Status de Lançamento do PPPlayer 4.0.2"
-excerpt: "O PPPlayer 4.0.2 está disponível no GitHub Releases com recuperação do mini-vídeo no desktop, rolagem da Home mais fluida, correções de SAF/ciclo de vida no Android e build sem anúncios."
-date: "2026-11-23"
+title: "Status de Lançamento do PPPlayer 4.0.3"
+excerpt: "O PPPlayer 4.0.3 está disponível no GitHub Releases com otimizações de CPU e memória no Flutter, Chromium 0.5.8, renderização eficiente quando oculto ou minimizado, portabilidade Linux FUSE3/libmpv com orientação AppArmor e build sem anúncios."
+date: "2026-11-28"
 author: "Equipe PPPlayer"
 category: "Atualizações"
-readTime: "3"
+readTime: "4"
 isDraft: false
 ---
 
-O PPPlayer 4.0.2 é a publicação mais recente do aplicativo no GitHub, lançada em 23 de novembro de 2026. Consulte o [GitHub Release v4.0.2](https://github.com/ppplayer-labs/app/releases/tag/v4.0.2) como fonte pública oficial de downloads.
+O PPPlayer 4.0.3 é a publicação mais recente do aplicativo no GitHub, lançada em 28 de novembro de 2026 (commit `aa53dd37ae9ed4d71569749d1d2210d71236981c`). O [GitHub Release v4.0.3](https://github.com/ppplayer-labs/app/releases/tag/v4.0.3) é a fonte pública oficial de downloads diretos e somas de verificação SHA-256 ([checksums.txt](https://github.com/ppplayer-labs/app/releases/download/v4.0.3/checksums.txt)).
 
-**O PPPlayer 4.0.2 foi publicado oficialmente no GitHub Releases.** Metadados do build: Aplicativo `4.0.2+14`, Windows MSIX `4.0.2.0` (pacote de envio para a Microsoft Store), Publicador: `Devflier`. Esta versão é distribuída **temporariamente sem anúncios** (SDK Google Mobile Ads, fluxo UMP e permissão de Advertising ID removidos).
+**O PPPlayer 4.0.3 foi publicado oficialmente no GitHub Releases.** Metadados do build: Aplicativo `4.0.3+15`, Publicador: `Devflier`. Esta versão é distribuída **completamente sem anúncios** (SDK Google Mobile Ads, fluxo UMP e permissão de Advertising ID removidos).
 
-## Novidades na versão 4.0.2
+## Novidades na versão 4.0.3
 
-- **Recuperação do mini-vídeo no desktop e persistência de configurações:** Corrigida a tela preta intermitente no mini-vídeo após alternar rapidamente Mostrar/Ocultar, eliminando rajadas de redimensionamento do Chromium/CEF (superfície constante em `160×90`, estacionamento fora da tela no desktop e exclusão de ponteiro/acessibilidade quando oculto) e serializando gravações no Hive.
-- **Rolagem da Home mais fluida e cache de capas Retina:** Eliminados shimmers repetidos de seção e animações repetidas de entrada, preservadas as posições de rolagem vertical e horizontal entre navegações, adicionado agrupamento compartilhado de largura de decodificação e cache desktop limitado de `80 MB / 300 entradas`, melhorada a resiliência offline com stale-while-revalidate e corrigida a leitura de URLs de capa do Spotify e fallbacks de capa ausente.
-- **Chromium `0.5.7` e ciclo de vida no desktop:** Atualizado para `flutter_chromium_webview ^0.5.7`, com restauração preguiçosa na inicialização, controle de taxa de renderização inativa (`setRenderingActive`), sessões persistentes do Chromium e encerramento ordenado (`AppShutdownCoordinator`).
-- **Correções no Android:** Corrigidas falhas no desacoplamento da Activity durante reprodução no Chromium, restaurada a importação de pastas via Storage Access Framework (SAF) para músicas e vídeos, alinhado `minSdk` para API 24 e reforçadas regras R8 e compatibilidade com Picture-in-Picture.
-- **Empacotamento Linux:** Metadados desktop, AppStream e ícone incluídos no tarball portátil `x86_64`, perfil AppArmor `userns` no pacote `.deb` e somas de verificação reforçadas.
+- **Otimizações de CPU e memória no Flutter:** Eliminadas animações ociosas em 60 FPS na Home, Configurações e Biblioteca (`0,0%` de CPU ociosa no Linux Wayland/X11 e `0,05%` no Windows), escopo reduzido de rebuilds do `playerProvider`, preservação do cache limitado de capas (`80 MB / 300 entradas`) e **reclamação automática do navegador Chromium após 60 segundos em pausa** (`-142 MB` de PSS / `-333 MB` de SumRSS no Linux) com retomada e busca transparentes.
+- **Chromium `0.5.8` e renderização eficiente quando oculto/minimizado:** Atualizado para `flutter_chromium_webview ^0.5.8` publicado no pub.dev, trazendo suspensão de renderização off-screen no Linux via `SetWindowlessFrameRate(1)` e bloqueio de publicação de frames na textura (sem `WasHidden(true)`), além de detecção automática de janela minimizada no GTK — reduzindo o uso de CPU em até `88%` oculto e `96%` minimizado mantendo o áudio contínuo.
+- **Confiabilidade do mini-vídeo e acessibilidade:** Preserva o último frame de vídeo válido durante transições para recuperação sem cintilação ao alternar Mostrar/Ocultar rapidamente (validado em 100 ciclos rápidos) e adiciona `ExcludeFocus` junto com `IgnorePointer` e `ExcludeSemantics` para evitar captura indevida de foco do teclado quando oculto.
+- **Compatibilidade Linux, `libmpv` empacotada e orientação AppArmor:** AppImage migrado para FUSE3 (dispensa `libfuse2`), `libmpv.so.2` portátil empacotada no AppImage e no `.tar.gz`, pacote `.deb` com permissões padronizadas e perfil AppArmor restrito `/etc/apparmor.d/ppplayer` (recomendado no Ubuntu 24.04+/26.04 para preservar o sandbox nativo do Chromium), além de diagnóstico não destrutivo de `userns` nos inicializadores portáteis.
+- **Versão sem anúncios:** Distribuída totalmente sem anúncios ou fluxos de consentimento publicitário.
 
-## Compatibilidade e distribuição
+## Compatibilidade e independência das lojas
 
-| Plataforma | Alvo e disponibilidade |
-| --- | --- |
-| macOS | macOS 13.0+, **somente Apple Silicon (`arm64`)** (DMG/ZIP assinado, notarizado e grampeado no GitHub Releases). Builds Intel/universais não são qualificados. |
-| Windows | Windows 10+ `x64`, distribuído pela **Microsoft Store** (o pacote MSIX do Partner Center não é oferecido como instalador direto no GitHub). |
-| Linux | AppImage `x86_64`, `.deb` e `.tar.gz` portátil disponíveis no GitHub Releases. Snap Store e Flathub seguem trilhas independentes (envio ao Flathub em revisão). |
-| Android | Android 7.0 (API 24)+, `ARM64` e `x86_64` (APK assinado e sem anúncios disponível no GitHub Releases; atualização na Google Play tratada separadamente). |
-| iOS | iOS 15.0+, iPhone/iPad (em desenvolvimento; ainda sem publicação pública na App Store). |
+| Plataforma | GitHub Release `v4.0.3` (download direto) | Lojas (ciclos independentes) |
+| --- | --- | --- |
+| **macOS** | macOS 13.0+, **somente Apple Silicon (`arm64`)** — `PPPlayer-macOS.dmg` e `PPPlayer-macOS.zip` assinados com Developer ID, notarizados e grampeados pela Apple. Builds Intel/universais não são qualificados. | Somente via GitHub Releases. |
+| **Linux (`x86_64`)** | `ppplayer_4.0.3-15_amd64.deb` (**recomendado no Ubuntu 24.04+/26.04** com perfil AppArmor `userns`), `PPPlayer-Linux-x86_64.AppImage` (FUSE3) e `PPPlayer-Linux-x86_64.tar.gz` portátil (todos com `SHA256SUMS`). | A **Snap Store** segue atualização independente e não é anunciada como `v4.0.3` até verificação pública na Snapcraft. Envio ao Flathub segue em revisão. |
+| **Windows (`x64`)** | Pacotes MSIX não assinados para a Store **não** são anexados ao GitHub Releases público. | Distribuído pela **Microsoft Store** (`Windows 10/11 x64`). As atualizações da Microsoft Store seguem aprovação própria e não são anunciadas como `v4.0.3` até confirmação pública na loja. |
+| **Android** | Android 7.0 (API 24)+, `ARM64` e `x86_64` — `PPPlayer-Android.apk` assinado e sem anúncios no GitHub Releases. | A atualização na **Google Play** segue trilha independente. |
+| **iOS** | Ainda sem publicação pública. | iOS 15.0+ (iPhone/iPad) em desenvolvimento. |
+
+## Orientação AppArmor no Linux (Ubuntu 24.04+ / 26.04)
+
+O Ubuntu 24.04+ restringe namespaces de usuário sem privilégios por padrão. O PPPlayer **nunca** relaxa políticas globais do AppArmor nem recorre a `--no-sandbox`:
+
+- **Recomendado:** Instale `ppplayer_4.0.3-15_amd64.deb`, que configura o perfil restrito `/etc/apparmor.d/ppplayer` autorizando `userns` apenas para `/opt/ppplayer/{ppplayer,lib/flutter_chromium_webview_subprocess}` e preservando o sandbox nativo do Chromium.
+- **AppImage e `.tar.gz` portáteis:** Executam diretamente em sistemas FUSE3 com mídia local via `libmpv.so.2` empacotada e exibem orientações claras caso o AppArmor do Ubuntu restrinja `userns` para o Chromium.
 
 ## Limitações conhecidas
 
-A reprodução do YouTube em segundo plano no Android continua não suportada nesta versão. Baixe o PPPlayer 4.0.2 no [GitHub Release v4.0.2](https://github.com/ppplayer-labs/app/releases/tag/v4.0.2) ou na Microsoft Store para Windows.
+A reprodução do YouTube em segundo plano no Android continua não suportada nesta versão. Baixe os pacotes verificados da versão `v4.0.3` e seus checksums no [GitHub Release v4.0.3](https://github.com/ppplayer-labs/app/releases/tag/v4.0.3).
