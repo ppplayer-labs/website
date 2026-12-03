@@ -16,9 +16,9 @@ PPPlayer is a free, cross-platform, open-source media player designed for discov
 - **Core Playback**: Supports audio/video streaming, local media playback, subtitles, M3U network streams, playlists, artist discovery, infinite artist radio, and related artists exploration.
 - **Platform Integration**: Picture-in-Picture (PiP), background playback and system controls depend on platform and source. The development iOS build forwards both native and WebKit system play/pause commands to explicit playback intent.
 
-## Current GitHub Release — PPPlayer 4.0.6 (December 3, 2026)
+## Current Release — PPPlayer 4.0.6 (December 3, 2026)
 
-PPPlayer 4.0.6 is the latest published GitHub Release (Application: 4.0.6+18, commit `cbb01fce439a560244ce7ee62ad5769f73d5c560`, Publisher: Devflier, ads-free build). Published direct GitHub Release assets include macOS (`PPPlayer-macOS.dmg`, `PPPlayer-macOS.zip`; Apple Silicon `arm64`, Developer ID signed & Apple notarized), Linux (`ppplayer_4.0.6-18_amd64.deb` with `/etc/apparmor.d/ppplayer`, FUSE3 `PPPlayer-Linux-x86_64.AppImage`, portable `PPPlayer-Linux-x86_64.tar.gz` with bundled `libmpv.so.2`), and Android (`PPPlayer-Android.apk`, `PPPlayer-Android.aab`; signed release builds), all verified in `checksums.txt` and `SHA256SUMS`. Microsoft Store (Windows `x64`), Snap Store (Linux), and Google Play (Android) update on independent store certification schedules; unsigned Windows MSIX packages are not attached to public GitHub Releases.
+PPPlayer 4.0.6 is the latest published release (Application: 4.0.6+18, commit `cbb01fce439a560244ce7ee62ad5769f73d5c560`, Publisher: Devflier, ads-free build), live on both GitHub Releases and Snap Store (`latest/stable`, revision `12`, `core24`, `strict`, `amd64`, SHA-256 `7428c0465a1416fba2741e0d4f628c3df2e8c03a0534f16af712abe857155117`). Published direct GitHub Release assets include macOS (`PPPlayer-macOS.dmg`, `PPPlayer-macOS.zip`; Apple Silicon `arm64`, Developer ID signed & Apple notarized), Linux (`ppplayer_4.0.6-18_amd64.deb` with `/etc/apparmor.d/ppplayer`, FUSE3 `PPPlayer-Linux-x86_64.AppImage`, portable `PPPlayer-Linux-x86_64.tar.gz` with bundled `libmpv.so.2`), and Android (`PPPlayer-Android.apk`, `PPPlayer-Android.aab`; signed release builds), all verified in `checksums.txt` and `SHA256SUMS`. Microsoft Store (Windows `x64`) and Google Play (Android) update on independent store certification schedules; unsigned Windows MSIX packages are not attached to public GitHub Releases.
 
 Key 4.0.4–4.0.6 Highlights:
 - Hosted `flutter_chromium_webview ^0.5.10` (CEF 149) with persistent named-profile `CefRequestContext` caching and idempotent autoplay preference writes, eliminating Windows `"Profile error occurred — Your preferences can not be read"` dialogs during track switches and 60-second idle reclamation.
@@ -64,7 +64,7 @@ These features are in development and do not imply inclusion in current public d
 - **Android**: Verified public listing on Google Play (`https://play.google.com/store/apps/details?id=com.ppplayer.app`). Direct APK downloads available via GitHub Releases.
 - **Windows**: Verified public listing on the Microsoft Store (`https://apps.microsoft.com/store/detail/9NKNDF67BG4X`).
 - **macOS**: Available via direct DMG download on GitHub Releases.
-- **Linux**: Experimental support.
+- **Linux**: First-class `x86_64` support via Snap Store (`latest/stable`, `v4.0.6` rev 12, `sudo snap install ppplayer`), Debian/Ubuntu `.deb`, FUSE3 AppImage, and portable `.tar.gz` on GitHub Releases.
 *(Note: iOS TestFlight and App Store availability claims have been removed as there are no verified public URLs).*
 
 ## Localization & Language Support
@@ -74,7 +74,7 @@ The website routes and application support **38 corresponding locales**. New pla
 The website is explicitly configured to support **38 languages**:
 English (`en`), Arabic (`ar`), Bengali (`bn`), Czech (`cs`), Danish (`da`), Dutch (`nl`), German (`de`), Spanish (`es`), Estonian (`et`), Persian (`fa`), Filipino (`fil`), French (`fr`), Guarani (`gn`), Hindi (`hi`), Croatian (`hr`), Hungarian (`hu`), Indonesian (`id`), Italian (`it`), Japanese (`ja`), Georgian (`ka`), Kazakh (`kk`), Korean (`ko`), Latvian (`lv`), Malay (`ms`), Burmese (`my`), Nigerian Pidgin (`pcm`), Polish (`pl`), Brazilian Portuguese (`pt-BR`), Romanian (`ro`), Russian (`ru`), Swedish (`sv`), Thai (`th`), Turkish (`tr`), Ukrainian (`uk`), Urdu (`ur`), Uzbek (`uz`), Vietnamese (`vi`), and Chinese (`zh`).
 
-### Flutter App (Upcoming Release)
+### Flutter App (38 Languages)
 The application generates and supports all **38 corresponding languages** at runtime:
 - **Selectable in App Settings (38 languages)**: Users can manually select any of the 38 languages (plus "System Default") from the settings menu. 
 - **Parity Note**: The app uses `pt` for Brazilian Portuguese, corresponding to the website's `pt-BR`.

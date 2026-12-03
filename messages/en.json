@@ -324,7 +324,7 @@
     "linux": {
       "name": "Linux",
       "label": "Linux",
-      "desc": "v4.0.6 .deb (recommended on Ubuntu 24.04+ with AppArmor profile), FUSE3 AppImage, portable .tar.gz, and Snap Store.",
+      "desc": "v4.0.6 .deb (recommended on Ubuntu 24.04+ with AppArmor profile), FUSE3 AppImage, portable .tar.gz, and Snap Store (v4.0.6 · rev 12).",
       "badge": "GitHub Release"
     }
   },
@@ -611,7 +611,7 @@
     "output": "Choose AirPlay on iPhone or Mac. Cast and DLNA support compatible media.",
     "queue": "Resizable desktop queue panel and mobile queue sheet.",
     "pause": "Pause from the iPhone lock screen or Control Center stays paused.",
-    "note": "PPPlayer 4.0.6 is officially released on GitHub Releases (ads-free). Microsoft Store, Snap Store, and Google Play updates roll out independently. Background YouTube playback on Android remains unsupported in this version.",
+    "note": "PPPlayer 4.0.6 is officially released on GitHub Releases and the Snap Store (latest/stable, rev 12, ads-free). Microsoft Store and Google Play updates roll out independently. Background YouTube playback on Android remains unsupported in this version.",
     "localTitle": "Local Music",
     "outputTitle": "Play On",
     "queueTitle": "QUEUE",

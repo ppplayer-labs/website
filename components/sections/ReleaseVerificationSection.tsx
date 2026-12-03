@@ -113,12 +113,12 @@ export default function ReleaseVerificationSection({ locale }: { locale: string 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="rounded-2xl bg-white/[0.02] border border-white/10 p-6">
             <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-2">
-              {isPt ? 'Microsoft Store, Snap Store e Google Play' : 'Independent Store Channels (Microsoft Store & Snap Store)'}
+              {isPt ? 'Snap Store, Microsoft Store e Google Play' : 'Store Channels (Snap Store, Microsoft Store & Google Play)'}
             </h3>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
               {isPt
-                ? `A Microsoft Store (Windows), a Snap Store (Linux) e a Google Play (Android) seguem ciclos próprios de certificação e publicação. O PPPlayer ${LATEST_RELEASE_TAG} está publicado e verificado no GitHub Releases; as versões nas lojas permanecem independentes até que cada publicação seja verificada.`
-                : `Microsoft Store (Windows), Snap Store (Linux), and Google Play (Android) maintain independent certification and release schedules. Direct downloads above serve verified ${LATEST_RELEASE_TAG} GitHub Release artifacts; Store channels are not advertised as ${LATEST_RELEASE_TAG} until each Store listing is publicly verified.`}
+                ? `O PPPlayer ${LATEST_RELEASE_TAG} está publicado e verificado no GitHub Releases e na Snap Store (latest/stable, revisão 12, core24 strict amd64). A Microsoft Store (Windows) e a Google Play (Android) seguem ciclos próprios de certificação e publicação independente.`
+                : `PPPlayer ${LATEST_RELEASE_TAG} is publicly verified on both GitHub Releases and the Snap Store (latest/stable, revision 12, core24 strict amd64). Microsoft Store (Windows) and Google Play (Android) follow independent Store certification and rollout schedules.`}
             </p>
           </div>
 

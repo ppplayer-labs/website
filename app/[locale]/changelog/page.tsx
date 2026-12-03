@@ -87,6 +87,13 @@ export default async function ChangelogPage({ params }: { params: Promise<{ loca
                         <span className="text-slate-400 text-sm leading-relaxed block max-w-lg">Added a Win32 named mutex after CEF subprocess dispatch so launching PPPlayer a second time focuses the existing window instead of colliding on the shared Hive/SQLite/CEF profile directory.</span>
                       </div>
                     </li>
+                    <li className="flex gap-4">
+                      <span className="text-emerald-400 mt-0.5">●</span>
+                      <div>
+                        <strong className="block text-white mb-1">Snap Store v4.0.6 (rev 12) &amp; Verified Multi-Platform Release</strong>
+                        <span className="text-slate-400 text-sm leading-relaxed block max-w-lg">Published verified ads-free v4.0.6 artifacts on GitHub Releases (macOS Apple Silicon DMG/ZIP, Linux .deb/FUSE3 AppImage/.tar.gz, Android signed APK/AAB) and promoted revision 12 (core24, strict, amd64) to Snap Store latest/stable.</span>
+                      </div>
+                    </li>
                   </ul>
                 </div>
               </div>

@@ -22,7 +22,7 @@ export const LATEST_RELEASE_LINUX_SHA256SUMS_URL =
   'https://github.com/ppplayer-labs/app/releases/download/v4.0.6/SHA256SUMS'
 
 // Direct GitHub Release links point to verified immutable v4.0.6 assets.
-// Store listings (Microsoft Store, Snap Store, Google Play) publish on independent schedules.
+// Snap Store (latest/stable, rev 12) is verified on v4.0.6; Microsoft Store and Google Play publish on independent schedules.
 export const DOWNLOAD_LINKS = {
   ios: 'https://apps.apple.com/app/ppplayer',
   android: 'https://play.google.com/store/apps/details?id=com.ppplayer.app&pcampaignid=web_share',
@@ -220,12 +220,12 @@ export const PLATFORMS: PlatformConfig[] = [
     id: 'linux',
     name: 'Linux',
     label: 'Linux · x86_64',
-    description: 'v4.0.6 .deb (recommended on Ubuntu 24.04+), FUSE3 AppImage, portable .tar.gz, and Snap Store.',
+    description: 'v4.0.6 .deb (recommended on Ubuntu 24.04+), FUSE3 AppImage, portable .tar.gz, and Snap Store (v4.0.6 · rev 12).',
     badge: '.deb (v4.0.6)',
     href: DOWNLOAD_LINKS.linuxDeb,
     color: 'from-yellow-400 to-amber-300',
     isAvailable: true,
-    releaseChannelLabel: `PPPlayer ${LATEST_RELEASE_TAG} (GitHub Release · Snap Store independent)`,
+    releaseChannelLabel: `PPPlayer ${LATEST_RELEASE_TAG} (GitHub Release & Snap Store rev 12)`,
     requirements: {
       os: 'Ubuntu 20.04+ / Debian 11+ / modern Linux',
       architecture: 'x86_64',
@@ -238,7 +238,7 @@ export const PLATFORMS: PlatformConfig[] = [
     tertiaryBadge: '.tar.gz',
     tertiaryIsAvailable: true,
     quaternaryHref: DOWNLOAD_LINKS.linuxSnap,
-    quaternaryBadge: 'Snap Store',
+    quaternaryBadge: 'Snap Store (v4.0.6)',
     quaternaryIsAvailable: true,
     installCommand: DOWNLOAD_LINKS.linuxSnapCmd,
     downloadOptions: [
@@ -268,8 +268,8 @@ export const PLATFORMS: PlatformConfig[] = [
       },
       {
         id: 'linux-snap',
-        name: 'Snap Store',
-        subtitle: 'Store channel updates independently from GitHub Releases',
+        name: 'Snap Store (v4.0.6 · rev 12)',
+        subtitle: 'Snapcraft latest/stable · Verified core24 strict amd64 package',
         isAvailable: true,
         href: DOWNLOAD_LINKS.linuxSnap,
         isExternal: true,

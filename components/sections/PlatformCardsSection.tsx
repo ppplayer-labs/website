@@ -90,7 +90,7 @@ export default function PlatformCardsSection() {
       tertiaryBadge: '.tar.gz',
       tertiaryIsAvailable: true,
       quaternaryHref: DOWNLOAD_LINKS.linuxSnap,
-      quaternaryBadge: 'Snap Store',
+      quaternaryBadge: `Snap Store (${LATEST_RELEASE_TAG})`,
       quaternaryIsAvailable: true,
       installCommand: DOWNLOAD_LINKS.linuxSnapCmd,
     },

@@ -10,7 +10,7 @@ isDraft: false
 
 PPPlayer 4.0.6 is the latest published GitHub app release, dated December 3, 2026 (commit `cbb01fce439a560244ce7ee62ad5769f73d5c560`). [GitHub Release v4.0.6](https://github.com/ppplayer-labs/app/releases/tag/v4.0.6) is the authoritative public download source for direct installers and verified SHA-256 checksums ([checksums.txt](https://github.com/ppplayer-labs/app/releases/download/v4.0.6/checksums.txt)).
 
-**PPPlayer 4.0.6 is officially published on GitHub Releases.** Build metadata: Application `4.0.6+18`, Publisher: `Devflier`. This release ships **completely ads-free** (Google Mobile Ads SDK, UMP consent, and Advertising ID permission removed).
+**PPPlayer 4.0.6 is officially published on GitHub Releases and the Snap Store (`latest/stable`, revision `12`).** Build metadata: Application `4.0.6+18`, Publisher: `Devflier`. This release ships **completely ads-free** (Google Mobile Ads SDK, UMP consent, and Advertising ID permission removed).
 
 ## What's new in 4.0.6 (including 4.0.4–4.0.5 improvements)
 
@@ -25,7 +25,7 @@ PPPlayer 4.0.6 is the latest published GitHub app release, dated December 3, 202
 | Platform | Direct GitHub Release `v4.0.6` | Store channels (tracked independently) |
 | --- | --- | --- |
 | **macOS** | macOS 13.0+, **Apple Silicon (`arm64`) only** — Developer ID signed, Apple notarized & stapled `PPPlayer-macOS.dmg` and `PPPlayer-macOS.zip`. Intel/universal builds are not qualified. | Direct GitHub Release only. |
-| **Linux (`x86_64`)** | `ppplayer_4.0.6-18_amd64.deb` (**recommended on Ubuntu 24.04+/26.04** with AppArmor `userns` profile), FUSE3 `PPPlayer-Linux-x86_64.AppImage`, and portable `PPPlayer-Linux-x86_64.tar.gz` (all with `SHA256SUMS`). | **Snap Store** updates independently and is not advertised as `v4.0.6` until publicly verified on Snapcraft. Flathub submission remains pending review. |
+| **Linux (`x86_64`)** | `ppplayer_4.0.6-18_amd64.deb` (**recommended on Ubuntu 24.04+/26.04** with AppArmor `userns` profile), FUSE3 `PPPlayer-Linux-x86_64.AppImage`, and portable `PPPlayer-Linux-x86_64.tar.gz` (all with `SHA256SUMS`). | **Snap Store (`sudo snap install ppplayer`) is live and publicly verified on `v4.0.6` (`latest/stable`, revision `12`, `core24`, `strict`, `amd64`, SHA-256 `7428c0465a1416fba2741e0d4f628c3df2e8c03a0534f16af712abe857155117`)**. Flathub submission remains pending review. |
 | **Windows (`x64`)** | Unsigned Store-targeted MSIX packages are **not** attached to public GitHub Releases. | Distributed via the **Microsoft Store** (`Windows 10/11 x64`). Microsoft Store updates publish independently after Store certification completes and are not advertised as `v4.0.6` until publicly verified in the Store. |
 | **Android** | Android 7.0 (API 24)+, `ARM64` & `x86_64` — signed, ads-free `PPPlayer-Android.apk` on GitHub Releases. | **Google Play** updates are managed independently. |
 | **iOS** | Not yet publicly released. | iOS 15.0+ (iPhone/iPad) currently in development. |
