@@ -11,31 +11,31 @@ export const PROJECT_LINKS = {
   license: 'https://github.com/ppplayer-labs/ppplayer/blob/main/LICENSE',
 }
 
-export const LATEST_RELEASE_VERSION = '4.0.3'
-export const LATEST_RELEASE_TAG = 'v4.0.3'
-export const LATEST_RELEASE_DATE = 'November 28, 2026'
-export const LATEST_RELEASE_COMMIT = 'aa53dd37ae9ed4d71569749d1d2210d71236981c'
-export const LATEST_RELEASE_URL = 'https://github.com/ppplayer-labs/app/releases/tag/v4.0.3'
+export const LATEST_RELEASE_VERSION = '4.0.6'
+export const LATEST_RELEASE_TAG = 'v4.0.6'
+export const LATEST_RELEASE_DATE = 'December 3, 2026'
+export const LATEST_RELEASE_COMMIT = 'cbb01fce439a560244ce7ee62ad5769f73d5c560'
+export const LATEST_RELEASE_URL = 'https://github.com/ppplayer-labs/app/releases/tag/v4.0.6'
 export const LATEST_RELEASE_CHECKSUMS_URL =
-  'https://github.com/ppplayer-labs/app/releases/download/v4.0.3/checksums.txt'
+  'https://github.com/ppplayer-labs/app/releases/download/v4.0.6/checksums.txt'
 export const LATEST_RELEASE_LINUX_SHA256SUMS_URL =
-  'https://github.com/ppplayer-labs/app/releases/download/v4.0.3/SHA256SUMS'
+  'https://github.com/ppplayer-labs/app/releases/download/v4.0.6/SHA256SUMS'
 
-// Direct GitHub Release links point to verified immutable v4.0.3 assets.
+// Direct GitHub Release links point to verified immutable v4.0.6 assets.
 // Store listings (Microsoft Store, Snap Store, Google Play) publish on independent schedules.
 export const DOWNLOAD_LINKS = {
   ios: 'https://apps.apple.com/app/ppplayer',
   android: 'https://play.google.com/store/apps/details?id=com.ppplayer.app&pcampaignid=web_share',
   windows: 'https://apps.microsoft.com/store/detail/9NKNDF67BG4X?cid=DevShareMCLPCS',
-  macos: 'https://github.com/ppplayer-labs/app/releases/download/v4.0.3/PPPlayer-macOS.dmg',
-  macosZip: 'https://github.com/ppplayer-labs/app/releases/download/v4.0.3/PPPlayer-macOS.zip',
-  androidApk: 'https://github.com/ppplayer-labs/app/releases/download/v4.0.3/PPPlayer-Android.apk',
-  androidAab: 'https://github.com/ppplayer-labs/app/releases/download/v4.0.3/PPPlayer-Android.aab',
+  macos: 'https://github.com/ppplayer-labs/app/releases/download/v4.0.6/PPPlayer-macOS.dmg',
+  macosZip: 'https://github.com/ppplayer-labs/app/releases/download/v4.0.6/PPPlayer-macOS.zip',
+  androidApk: 'https://github.com/ppplayer-labs/app/releases/download/v4.0.6/PPPlayer-Android.apk',
+  androidAab: 'https://github.com/ppplayer-labs/app/releases/download/v4.0.6/PPPlayer-Android.aab',
   linuxSnap: 'https://snapcraft.io/ppplayer',
   linuxSnapCmd: 'sudo snap install ppplayer',
-  linuxAppImage: 'https://github.com/ppplayer-labs/app/releases/download/v4.0.3/PPPlayer-Linux-x86_64.AppImage',
-  linuxDeb: 'https://github.com/ppplayer-labs/app/releases/download/v4.0.3/ppplayer_4.0.3-15_amd64.deb',
-  linuxTarGz: 'https://github.com/ppplayer-labs/app/releases/download/v4.0.3/PPPlayer-Linux-x86_64.tar.gz',
+  linuxAppImage: 'https://github.com/ppplayer-labs/app/releases/download/v4.0.6/PPPlayer-Linux-x86_64.AppImage',
+  linuxDeb: 'https://github.com/ppplayer-labs/app/releases/download/v4.0.6/ppplayer_4.0.6-18_amd64.deb',
+  linuxTarGz: 'https://github.com/ppplayer-labs/app/releases/download/v4.0.6/PPPlayer-Linux-x86_64.tar.gz',
 }
 
 export type ReleaseAsset = {
@@ -49,8 +49,8 @@ export type ReleaseAsset = {
   note?: string;
 };
 
-// Verified SHA-256 digests from GitHub Release v4.0.3 (commit aa53dd37ae9ed4d71569749d1d2210d71236981c)
-export const RELEASE_ASSETS_V403: ReleaseAsset[] = [
+// Verified SHA-256 digests from GitHub Release v4.0.6 (commit cbb01fce439a560244ce7ee62ad5769f73d5c560)
+export const LATEST_RELEASE_ASSETS: ReleaseAsset[] = [
   {
     id: 'macos-dmg',
     platform: 'macOS',
@@ -58,7 +58,7 @@ export const RELEASE_ASSETS_V403: ReleaseAsset[] = [
     filename: 'PPPlayer-macOS.dmg',
     architecture: 'Apple Silicon (arm64)',
     href: DOWNLOAD_LINKS.macos,
-    sha256: '2f7bb9a79e34d204d792d7f01ff60556f5c505b6ff7713335c40d91fdecdcb91',
+    sha256: '98a29a9749fcb7abf28903cb88b36215e7770a5997c90f2bde995dd0235c1c97',
     note: 'Developer ID signed & Apple notarized',
   },
   {
@@ -68,17 +68,17 @@ export const RELEASE_ASSETS_V403: ReleaseAsset[] = [
     filename: 'PPPlayer-macOS.zip',
     architecture: 'Apple Silicon (arm64)',
     href: DOWNLOAD_LINKS.macosZip,
-    sha256: 'e7444ba819158b213eaa82e44e5434e9706005b74f03670b7ca2b8d436b5c622',
+    sha256: '9885a84289f9e68b1172d876758df5563fc61eb7682195530b1a2b78e3474f96',
     note: 'Notarized & stapled .app bundle',
   },
   {
     id: 'linux-deb',
     platform: 'Linux',
     label: 'Debian / Ubuntu (.deb)',
-    filename: 'ppplayer_4.0.3-15_amd64.deb',
+    filename: 'ppplayer_4.0.6-18_amd64.deb',
     architecture: 'Linux x86_64 (amd64)',
     href: DOWNLOAD_LINKS.linuxDeb,
-    sha256: '688f728861509c54696deb03f8e62d87111dbbb51e2d93f5799785a0c968f187',
+    sha256: 'ef6d6ab2f85bae79b1e5018911a5494547a6cceb40d35b334cae9bcf0853e9d8',
     note: 'Recommended on Ubuntu 24.04+/26.04 (includes AppArmor userns profile)',
   },
   {
@@ -88,7 +88,7 @@ export const RELEASE_ASSETS_V403: ReleaseAsset[] = [
     filename: 'PPPlayer-Linux-x86_64.AppImage',
     architecture: 'Linux x86_64',
     href: DOWNLOAD_LINKS.linuxAppImage,
-    sha256: '4cd68daaf840622e0d543ec78b40efb922e2da24d16fd263004ddade561b479a',
+    sha256: 'cfc4e6238ccf2dab91c81f80f38d04f9f65d33a632fb8630896aa2d37bd3ef83',
     note: 'No libfuse2 required; bundles portable libmpv',
   },
   {
@@ -98,7 +98,7 @@ export const RELEASE_ASSETS_V403: ReleaseAsset[] = [
     filename: 'PPPlayer-Linux-x86_64.tar.gz',
     architecture: 'Linux x86_64',
     href: DOWNLOAD_LINKS.linuxTarGz,
-    sha256: '73d3be145c2c37da1f2d1897ad8066de956b3a4c19028784c6dd7da8cff36cc2',
+    sha256: '0ef8862fed352c1a43f6b9260ed9e57826fb766b5043ab16637076489ac3273a',
     note: 'Portable bundle with libmpv & desktop metadata',
   },
   {
@@ -108,7 +108,7 @@ export const RELEASE_ASSETS_V403: ReleaseAsset[] = [
     filename: 'PPPlayer-Android.apk',
     architecture: 'ARM64 / x86_64 (API 24+)',
     href: DOWNLOAD_LINKS.androidApk,
-    sha256: 'ca2470337c85f6436bd80233fd6805646be210c78fd2625caad1723ef1861ebe',
+    sha256: 'af0f54cacdce63d9f84f6de71f35ef4019610c6e6e7cf15507ef69a67d706d85',
     note: 'Signed release APK (ads-free build)',
   },
 ]
@@ -157,8 +157,8 @@ export const PLATFORMS: PlatformConfig[] = [
     id: 'macos',
     name: 'macOS',
     label: 'Mac · Apple Silicon (arm64)',
-    description: 'Signed & Apple-notarized v4.0.3 direct download for Apple Silicon Macs.',
-    badge: 'DMG (v4.0.3)',
+    description: 'Signed & Apple-notarized v4.0.6 direct download for Apple Silicon Macs.',
+    badge: 'DMG (v4.0.6)',
     href: DOWNLOAD_LINKS.macos,
     color: 'from-gray-400 to-gray-200',
     isAvailable: true,
@@ -169,12 +169,12 @@ export const PLATFORMS: PlatformConfig[] = [
       memory: '4 GB RAM (Recommended)',
     },
     secondaryHref: DOWNLOAD_LINKS.macosZip,
-    secondaryBadge: 'ZIP (v4.0.3)',
+    secondaryBadge: 'ZIP (v4.0.6)',
     secondaryIsAvailable: true,
     downloadOptions: [
       {
         id: 'macos-dmg',
-        name: 'DMG Installer (v4.0.3)',
+        name: 'DMG Installer (v4.0.6)',
         subtitle: 'Apple Silicon (arm64) · Signed & notarized',
         isAvailable: true,
         href: DOWNLOAD_LINKS.macos,
@@ -182,7 +182,7 @@ export const PLATFORMS: PlatformConfig[] = [
       },
       {
         id: 'macos-zip',
-        name: 'ZIP Archive (v4.0.3)',
+        name: 'ZIP Archive (v4.0.6)',
         subtitle: 'Apple Silicon (arm64) · Signed & stapled .app',
         isAvailable: true,
         href: DOWNLOAD_LINKS.macosZip,
@@ -220,8 +220,8 @@ export const PLATFORMS: PlatformConfig[] = [
     id: 'linux',
     name: 'Linux',
     label: 'Linux · x86_64',
-    description: 'v4.0.3 .deb (recommended on Ubuntu 24.04+), FUSE3 AppImage, portable .tar.gz, and Snap Store.',
-    badge: '.deb (v4.0.3)',
+    description: 'v4.0.6 .deb (recommended on Ubuntu 24.04+), FUSE3 AppImage, portable .tar.gz, and Snap Store.',
+    badge: '.deb (v4.0.6)',
     href: DOWNLOAD_LINKS.linuxDeb,
     color: 'from-yellow-400 to-amber-300',
     isAvailable: true,
@@ -244,7 +244,7 @@ export const PLATFORMS: PlatformConfig[] = [
     downloadOptions: [
       {
         id: 'linux-deb',
-        name: 'Debian / Ubuntu .deb (v4.0.3)',
+        name: 'Debian / Ubuntu .deb (v4.0.6)',
         subtitle: 'x86_64 · Recommended on Ubuntu 24.04+/26.04 (AppArmor profile)',
         isAvailable: true,
         href: DOWNLOAD_LINKS.linuxDeb,
@@ -252,7 +252,7 @@ export const PLATFORMS: PlatformConfig[] = [
       },
       {
         id: 'linux-appimage',
-        name: 'AppImage FUSE3 (v4.0.3)',
+        name: 'AppImage FUSE3 (v4.0.6)',
         subtitle: 'x86_64 · No libfuse2 required · Bundled libmpv',
         isAvailable: true,
         href: DOWNLOAD_LINKS.linuxAppImage,
@@ -260,7 +260,7 @@ export const PLATFORMS: PlatformConfig[] = [
       },
       {
         id: 'linux-targz',
-        name: 'Portable .tar.gz (v4.0.3)',
+        name: 'Portable .tar.gz (v4.0.6)',
         subtitle: 'x86_64 · Self-contained portable archive with libmpv',
         isAvailable: true,
         href: DOWNLOAD_LINKS.linuxTarGz,
@@ -296,8 +296,8 @@ export const PLATFORMS: PlatformConfig[] = [
     id: 'android',
     name: 'Android',
     label: 'Android · ARM64 / x86_64',
-    description: 'v4.0.3 signed APK on GitHub Releases (ads-free) and Google Play.',
-    badge: 'APK (v4.0.3)',
+    description: 'v4.0.6 signed APK on GitHub Releases (ads-free) and Google Play.',
+    badge: 'APK (v4.0.6)',
     href: DOWNLOAD_LINKS.androidApk,
     color: 'from-green-400 to-emerald-300',
     isAvailable: true,
@@ -313,7 +313,7 @@ export const PLATFORMS: PlatformConfig[] = [
     downloadOptions: [
       {
         id: 'android-apk',
-        name: 'Direct APK (v4.0.3)',
+        name: 'Direct APK (v4.0.6)',
         subtitle: 'ARM64 / x86_64 · Signed release APK (ads-free)',
         isAvailable: true,
         href: DOWNLOAD_LINKS.androidApk,

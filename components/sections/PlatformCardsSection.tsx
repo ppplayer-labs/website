@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { motion } from 'framer-motion'
 import { Monitor, Smartphone, Apple, Laptop } from 'lucide-react'
-import { DOWNLOAD_LINKS, getPlatformOptions } from '@/lib/constants'
+import { DOWNLOAD_LINKS, LATEST_RELEASE_TAG, getPlatformOptions } from '@/lib/constants'
 import { DownloadOptionsModal } from '@/components/ui/DownloadOptionsModal'
 import { SpotlightCard } from '@/components/ui/SpotlightCard'
 
@@ -24,13 +24,13 @@ export default function PlatformCardsSection() {
       name: t('macos.name'),
       label: `${t('macos.label')} · arm64`,
       description: t('macos.desc'),
-      badge: 'DMG (v4.0.3)',
+      badge: `DMG (${LATEST_RELEASE_TAG})`,
       href: DOWNLOAD_LINKS.macos,
       color: 'rgba(255, 255, 255, 0.1)',
       gradient: 'from-white/10 to-transparent',
       isAvailable: true,
       secondaryHref: DOWNLOAD_LINKS.macosZip,
-      secondaryBadge: 'ZIP (v4.0.3)',
+      secondaryBadge: `ZIP (${LATEST_RELEASE_TAG})`,
       secondaryIsAvailable: true,
     },
     {
@@ -63,7 +63,7 @@ export default function PlatformCardsSection() {
       name: t('android.name'),
       label: `${t('android.label')} · ARM64 / x86_64`,
       description: t('android.desc'),
-      badge: 'APK (v4.0.3)',
+      badge: `APK (${LATEST_RELEASE_TAG})`,
       href: DOWNLOAD_LINKS.androidApk,
       color: 'rgba(34, 197, 94, 0.1)',
       gradient: 'from-green-500/10 to-transparent',
@@ -78,7 +78,7 @@ export default function PlatformCardsSection() {
       name: t('linux.name'),
       label: `${t('linux.label')} · x86_64`,
       description: t('linux.desc'),
-      badge: '.deb (v4.0.3)',
+      badge: `.deb (${LATEST_RELEASE_TAG})`,
       href: DOWNLOAD_LINKS.linuxDeb,
       color: 'rgba(234, 179, 8, 0.1)',
       gradient: 'from-yellow-500/10 to-transparent',

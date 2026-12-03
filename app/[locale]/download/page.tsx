@@ -68,7 +68,7 @@ export default async function DownloadPage({ params }: { params: Promise<{ local
         {/* Platform cards */}
         <PlatformCardsSection />
 
-        {/* Verified v4.0.3 Direct Downloads, SHA-256 & Linux/Store Guidance */}
+        {/* Verified v4.0.6 Direct Downloads, SHA-256 & Linux/Store Guidance */}
         <ReleaseVerificationSection locale={locale} />
 
         {/* Visual composition */}

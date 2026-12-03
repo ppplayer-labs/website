@@ -1,12 +1,12 @@
 import React from 'react'
 import { Link } from '@/i18n/routing'
 import {
+  LATEST_RELEASE_ASSETS,
   LATEST_RELEASE_CHECKSUMS_URL,
   LATEST_RELEASE_DATE,
   LATEST_RELEASE_LINUX_SHA256SUMS_URL,
   LATEST_RELEASE_TAG,
   LATEST_RELEASE_URL,
-  RELEASE_ASSETS_V403,
 } from '@/lib/constants'
 
 export default function ReleaseVerificationSection({ locale }: { locale: string }) {
@@ -34,8 +34,8 @@ export default function ReleaseVerificationSection({ locale }: { locale: string 
             </h2>
             <p className="text-slate-400 text-sm sm:text-base mt-2 max-w-3xl leading-relaxed">
               {isPt
-                ? 'Esta versão é distribuída sem anúncios, com otimizações de CPU e memória no Flutter, Chromium 0.5.8 com renderização eficiente quando oculto ou minimizado e maior estabilidade do mini-vídeo.'
-                : 'Ads-free release featuring Flutter CPU and memory optimizations, Chromium 0.5.8, efficient hidden and minimized video rendering, and mini-video reliability improvements.'}
+                ? 'Versão sem anúncios com Chromium 0.5.10 (cache de perfil persistente no Windows e proteção de instância única), continuidade de reprodução em segundo plano e minimizado no desktop, além de correções de mídia e Wayland no Linux.'
+                : 'Ads-free release with Chromium 0.5.10 (persistent profile context reuse on Windows and single-instance protection), desktop background and minimized playback continuity, and Linux Wayland/MediaKit stability improvements.'}
             </p>
           </div>
           <div className="flex flex-wrap gap-3 text-xs font-semibold">
@@ -68,7 +68,7 @@ export default function ReleaseVerificationSection({ locale }: { locale: string 
 
         {/* Verified Asset Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {RELEASE_ASSETS_V403.map((asset) => (
+          {LATEST_RELEASE_ASSETS.map((asset) => (
             <div
               key={asset.id}
               className="rounded-2xl bg-white/[0.03] border border-white/10 p-5 flex flex-col justify-between gap-4"
@@ -117,8 +117,8 @@ export default function ReleaseVerificationSection({ locale }: { locale: string 
             </h3>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
               {isPt
-                ? 'A Microsoft Store (Windows), a Snap Store (Linux) e a Google Play (Android) seguem ciclos próprios de certificação e publicação. O PPPlayer v4.0.3 está publicado e verificado no GitHub Releases; as versões nas lojas permanecem independentes até que cada publicação seja verificada.'
-                : 'Microsoft Store (Windows), Snap Store (Linux), and Google Play (Android) maintain independent certification and release schedules. Direct downloads above serve verified v4.0.3 GitHub Release artifacts; Store channels are not advertised as v4.0.3 until each Store listing is publicly verified.'}
+                ? `A Microsoft Store (Windows), a Snap Store (Linux) e a Google Play (Android) seguem ciclos próprios de certificação e publicação. O PPPlayer ${LATEST_RELEASE_TAG} está publicado e verificado no GitHub Releases; as versões nas lojas permanecem independentes até que cada publicação seja verificada.`
+                : `Microsoft Store (Windows), Snap Store (Linux), and Google Play (Android) maintain independent certification and release schedules. Direct downloads above serve verified ${LATEST_RELEASE_TAG} GitHub Release artifacts; Store channels are not advertised as ${LATEST_RELEASE_TAG} until each Store listing is publicly verified.`}
             </p>
           </div>
 
@@ -133,7 +133,7 @@ export default function ReleaseVerificationSection({ locale }: { locale: string 
             </p>
             <div className="mt-3 flex flex-wrap gap-4 text-xs font-semibold">
               <Link href="/changelog" className="text-red-400 hover:text-red-300 underline">
-                {isPt ? 'Ver notas completas da versão v4.0.3' : 'Read full v4.0.3 changelog'}
+                {isPt ? `Ver notas completas da versão ${LATEST_RELEASE_TAG}` : `Read full ${LATEST_RELEASE_TAG} changelog`}
               </Link>
               <Link href="/blog/release-status" className="text-slate-300 hover:text-white underline">
                 {isPt ? 'Status de lançamento por plataforma' : 'Platform release status'}

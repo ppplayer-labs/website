@@ -23,7 +23,7 @@ Read `AGENTS.md` and the installed Next.js guides in `node_modules/next/dist/doc
 
 ## Product content
 
-The current GitHub application release is PPPlayer 4.0.3 (`4.0.3+15`, commit `aa53dd37ae9ed4d71569749d1d2210d71236981c`). `content/blog/release-status/` records the published 4.0.3 release notes, Linux AppArmor guidance, and independent Store channel status. Package.json 2.0.1 identifies the website package, not the app release. Direct download links resolve verified immutable `v4.0.3` GitHub Release artifacts; Microsoft Store, Snap Store, and Google Play track store versions independently.
+The current GitHub application release is PPPlayer 4.0.6 (`4.0.6+18`, commit `cbb01fce439a560244ce7ee62ad5769f73d5c560`). `content/blog/release-status/` records the published 4.0.6 release notes, Linux AppArmor guidance, and independent Store channel status. Package.json 2.0.1 identifies the website package, not the app release. Direct download links resolve verified immutable `v4.0.6` GitHub Release artifacts; Microsoft Store, Snap Store, and Google Play track store versions independently.
 
 
 - `components/sections/PlaybackUpdatesSection.tsx`: upcoming playback features, shared by the homepage and changelog.

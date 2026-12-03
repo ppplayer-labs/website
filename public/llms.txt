@@ -10,7 +10,7 @@ PPPlayer is a cross-platform media player app with published assets for macOS, W
 - **Source Code**: https://github.com/ppplayer-labs/app
 - **GitHub Organization**: https://github.com/ppplayer-labs
 - **License**: MIT — https://github.com/ppplayer-labs/ppplayer/blob/main/LICENSE
-- **Current GitHub Release**: 4.0.3 (November 28, 2026), available on GitHub Releases (`https://github.com/ppplayer-labs/app/releases/tag/v4.0.3`, ads-free). Microsoft Store, Snap Store, and Google Play publish on independent schedules.
+- **Current GitHub Release**: 4.0.6 (December 3, 2026), available on GitHub Releases (`https://github.com/ppplayer-labs/app/releases/tag/v4.0.6`, ads-free). Microsoft Store, Snap Store, and Google Play publish on independent schedules.
 - **Built with**: Flutter (Dart), targeting macOS, Windows, Android, iOS, and Linux.
 - **Detailed Documentation**: See [llms-full.txt](https://ppplayer.com/llms-full.txt) for comprehensive details on features, language support, and architecture.
 
@@ -28,7 +28,7 @@ PPPlayer is a cross-platform media player app with published assets for macOS, W
 - **Android (Google Play)**: https://play.google.com/store/apps/details?id=com.ppplayer.app
 - **Windows (Microsoft Store)**: https://apps.microsoft.com/store/detail/9NKNDF67BG4X
 - **Linux (Snap Store)**: https://snapcraft.io/ppplayer (`sudo snap install ppplayer`)
-- **Android (APK v4.0.3)**, **macOS (DMG/ZIP v4.0.3 · Apple Silicon arm64)**, **Linux (.deb / FUSE3 AppImage / portable .tar.gz v4.0.3)**: Available via direct download on GitHub Releases (`https://github.com/ppplayer-labs/app/releases/tag/v4.0.3`) with published SHA-256 checksums (`checksums.txt`)
+- **Android (APK v4.0.6)**, **macOS (DMG/ZIP v4.0.6 · Apple Silicon arm64)**, **Linux (.deb / FUSE3 AppImage / portable .tar.gz v4.0.6)**: Available via direct download on GitHub Releases (`https://github.com/ppplayer-labs/app/releases/tag/v4.0.6`) with published SHA-256 checksums (`checksums.txt`)
 - **Windows**: Distributed via Microsoft Store (unsigned Partner Center MSIX is not attached to public GitHub Releases)
 - **iOS**: https://apps.apple.com/app/ppplayer (Configured, in development)
 

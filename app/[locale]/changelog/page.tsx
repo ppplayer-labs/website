@@ -49,12 +49,12 @@ export default async function ChangelogPage({ params }: { params: Promise<{ loca
 
           <div className="relative border-l border-white/10 ml-4 md:ml-8 space-y-24">
 
-            {/* Version 4.0.3 */}
+            {/* Version 4.0.6 */}
             <div className="relative pl-8 md:pl-16 mb-24">
               <div className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-red-500 ring-4 ring-red-500/20" />
               <div className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-6 mb-6">
                 <h2 className="text-2xl font-bold text-white tracking-tight">v{LATEST_RELEASE_VERSION}</h2>
-                <span className="text-slate-400 font-medium">November 28, 2026</span>
+                <span className="text-slate-400 font-medium">December 3, 2026</span>
                 <a
                   href={LATEST_RELEASE_URL}
                   target="_blank"
@@ -62,6 +62,135 @@ export default async function ChangelogPage({ params }: { params: Promise<{ loca
                   className="text-xs font-semibold text-red-400 hover:text-red-300 underline transition-colors"
                 >
                   GitHub Release {LATEST_RELEASE_TAG}
+                </a>
+              </div>
+
+              <p className="text-slate-300 text-lg mb-10 leading-relaxed max-w-2xl">
+                Eliminates the Windows Chromium &ldquo;Profile error occurred&rdquo; preferences dialog via hosted Chromium 0.5.10 persistent profile context caching, and adds Windows single-instance launch protection.
+              </p>
+
+              <div className="space-y-10">
+                <div>
+                  <h3 className="text-white text-xs font-semibold uppercase tracking-widest mb-5">{t('v2_0_0.fixed')}</h3>
+                  <ul className="space-y-6">
+                    <li className="flex gap-4">
+                      <span className="text-amber-400 mt-0.5">●</span>
+                      <div>
+                        <strong className="block text-white mb-1">Windows Chromium Profile Error Fix (Chromium 0.5.10)</strong>
+                        <span className="text-slate-400 text-sm leading-relaxed block max-w-lg">Upgraded to hosted flutter_chromium_webview 0.5.10 (CEF 149), which caches and reuses named persistent CefRequestContext instances for the lifetime of the CEF runtime and makes autoplay preference updates idempotent — eliminating Windows file-sharing races on Preferences during track switches and 60-second idle reclamation.</span>
+                      </div>
+                    </li>
+                    <li className="flex gap-4">
+                      <span className="text-amber-400 mt-0.5">●</span>
+                      <div>
+                        <strong className="block text-white mb-1">Windows Single-Instance Guard</strong>
+                        <span className="text-slate-400 text-sm leading-relaxed block max-w-lg">Added a Win32 named mutex after CEF subprocess dispatch so launching PPPlayer a second time focuses the existing window instead of colliding on the shared Hive/SQLite/CEF profile directory.</span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Version 4.0.5 */}
+            <div className="relative pl-8 md:pl-16 mb-24">
+              <div className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-white/20" />
+              <div className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-6 mb-6">
+                <h2 className="text-2xl font-bold text-white tracking-tight opacity-70">v4.0.5</h2>
+                <span className="text-slate-500 font-medium">December 2, 2026</span>
+                <a
+                  href="https://github.com/ppplayer-labs/app/releases/tag/v4.0.5"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-semibold text-slate-400 hover:text-white underline transition-colors"
+                >
+                  GitHub Release v4.0.5
+                </a>
+              </div>
+
+              <p className="text-slate-300 text-lg mb-10 leading-relaxed max-w-2xl">
+                Desktop background and minimized playback continuity across Windows, macOS, and Linux, decoupled off-screen rendering throttling, and scoped macOS App Nap management.
+              </p>
+
+              <div className="space-y-10">
+                <div>
+                  <h3 className="text-white text-xs font-semibold uppercase tracking-widest mb-5">{t('v2_0_0.fixed')}</h3>
+                  <ul className="space-y-6">
+                    <li className="flex gap-4">
+                      <span className="text-amber-400 mt-0.5">●</span>
+                      <div>
+                        <strong className="block text-white mb-1">Desktop Background &amp; Minimized Playback Continuity</strong>
+                        <span className="text-slate-400 text-sm leading-relaxed block max-w-lg">Bound root Riverpod playback, media-sync, and macOS Dock menu subscriptions at the container level so playback and automatic track advancement keep running when windows are minimized, hidden, or moved across macOS Spaces without depending on TickerMode.</span>
+                      </div>
+                    </li>
+                    <li className="flex gap-4">
+                      <span className="text-amber-400 mt-0.5">●</span>
+                      <div>
+                        <strong className="block text-white mb-1">MediaKit Background Streams &amp; Scoped macOS App Nap</strong>
+                        <span className="text-slate-400 text-sm leading-relaxed block max-w-lg">Disabled automatic pause on backgrounding for MediaKit desktop streams, unblocked detached video-controller startup while minimized, decoupled Chromium window-hidden throttling from mini-video visibility, and scoped macOS App Nap strictly to active playback.</span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Version 4.0.4 */}
+            <div className="relative pl-8 md:pl-16 mb-24">
+              <div className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-white/20" />
+              <div className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-6 mb-6">
+                <h2 className="text-2xl font-bold text-white tracking-tight opacity-70">v4.0.4</h2>
+                <span className="text-slate-500 font-medium">November 30, 2026</span>
+                <a
+                  href="https://github.com/ppplayer-labs/app/releases/tag/v4.0.4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-semibold text-slate-400 hover:text-white underline transition-colors"
+                >
+                  GitHub Release v4.0.4
+                </a>
+              </div>
+
+              <p className="text-slate-300 text-lg mb-10 leading-relaxed max-w-2xl">
+                Linux MediaKit codec-error recovery, automatic software-rendering fallback on llvmpipe/SwiftShader/SVGA3D, Wayland window-visibility throttling (Chromium 0.5.9), and a low-overhead AnimatedEqualizer.
+              </p>
+
+              <div className="space-y-10">
+                <div>
+                  <h3 className="text-white text-xs font-semibold uppercase tracking-widest mb-5">{t('v2_0_0.fixed')}</h3>
+                  <ul className="space-y-6">
+                    <li className="flex gap-4">
+                      <span className="text-amber-400 mt-0.5">●</span>
+                      <div>
+                        <strong className="block text-white mb-1">Linux MediaKit Stability, Software Fallback &amp; Unwind ABI Hardening</strong>
+                        <span className="text-slate-400 text-sm leading-relaxed block max-w-lg">Prevented recoverable hardware decoder probe errors from aborting local playback, added GTK3/OpenGL capability detection selecting software rendering on llvmpipe/SwiftShader/SVGA3D without invoking libva, and hardened libmetadata_god.so loading on Linux.</span>
+                      </div>
+                    </li>
+                    <li className="flex gap-4">
+                      <span className="text-amber-400 mt-0.5">●</span>
+                      <div>
+                        <strong className="block text-white mb-1">Wayland Visibility Throttling (Chromium 0.5.9) &amp; Low-Overhead Equalizer</strong>
+                        <span className="text-slate-400 text-sm leading-relaxed block max-w-lg">Upgraded to flutter_chromium_webview 0.5.9 for GNOME Wayland full-occlusion 1 FPS throttling, and replaced the 60 FPS animated equalizer with a single CustomPainter running at ~11 Hz.</span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Version 4.0.3 */}
+            <div className="relative pl-8 md:pl-16 mb-24">
+              <div className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-white/20" />
+              <div className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-6 mb-6">
+                <h2 className="text-2xl font-bold text-white tracking-tight opacity-70">v4.0.3</h2>
+                <span className="text-slate-500 font-medium">November 28, 2026</span>
+                <a
+                  href="https://github.com/ppplayer-labs/app/releases/tag/v4.0.3"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-semibold text-slate-400 hover:text-white underline transition-colors"
+                >
+                  GitHub Release v4.0.3
                 </a>
               </div>
 
