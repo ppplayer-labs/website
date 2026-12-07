@@ -1,9 +1,20 @@
 import { NextResponse } from 'next/server';
+import {
+  resolveClientIp,
+  spotifyTokenCacheState,
+  spotifyTokenLimiter,
+} from '@/lib/api-guard';
 
-let cachedToken: string | null = null;
-let tokenExpiryTime: number = 0; // Timestamp in milliseconds
+export async function POST(request: Request) {
+  const clientIp = resolveClientIp(request.headers);
+  const rate = spotifyTokenLimiter.consume(clientIp);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: 'Too many requests' },
+      { status: 429, headers: { 'Retry-After': String(rate.retryAfterSeconds), 'Cache-Control': 'no-store' } },
+    );
+  }
 
-export async function POST() {
   const clientId = process.env.SPOTIFY_CLIENT_ID;
   const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
 
@@ -13,41 +24,64 @@ export async function POST() {
 
   const now = Date.now();
   // Buffer of 60 seconds (60000 ms) before expiration to ensure we don't return a token that is about to expire.
-  if (cachedToken && tokenExpiryTime > now + 60000) {
-    return NextResponse.json({
-      access_token: cachedToken,
-      expires_in: Math.floor((tokenExpiryTime - now) / 1000),
-    });
+  if (spotifyTokenCacheState.cachedToken && spotifyTokenCacheState.tokenExpiryTime > now + 60000) {
+    return NextResponse.json(
+      {
+        access_token: spotifyTokenCacheState.cachedToken,
+        expires_in: Math.floor((spotifyTokenCacheState.tokenExpiryTime - now) / 1000),
+      },
+      { headers: { 'Cache-Control': 'no-store' } },
+    );
   }
 
   const credentials = Buffer.from(`${clientId}:${clientSecret}`).toString('base64');
 
   try {
-    const response = await fetch('https://accounts.spotify.com/api/token', {
-      method: 'POST',
-      headers: {
-        Authorization: `Basic ${credentials}`,
-        'Content-Type': 'application/x-www-form-urlencoded',
-      },
-      body: 'grant_type=client_credentials',
-      cache: 'no-store', // Always hit Spotify directly when cache expires
-    });
+    if (!spotifyTokenCacheState.inflightTokenPromise) {
+      spotifyTokenCacheState.inflightTokenPromise = (async () => {
+        const response = await fetch('https://accounts.spotify.com/api/token', {
+          method: 'POST',
+          headers: {
+            Authorization: `Basic ${credentials}`,
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: 'grant_type=client_credentials',
+          cache: 'no-store',
+          signal: AbortSignal.timeout(8000),
+        });
 
-    const data = await response.json();
+        if (!response.ok) {
+          const upstreamErr = new Error('Spotify token upstream failure') as Error & { status?: number };
+          upstreamErr.status = response.status === 429 ? 429 : 502;
+          throw upstreamErr;
+        }
 
-    if (!response.ok) {
-      return NextResponse.json(data, { status: response.status });
+        const data = (await response.json()) as { access_token?: unknown; expires_in?: unknown };
+        if (typeof data.access_token !== 'string' || typeof data.expires_in !== 'number' || data.expires_in <= 0) {
+          throw new Error('Invalid Spotify token response');
+        }
+
+        spotifyTokenCacheState.cachedToken = data.access_token;
+        spotifyTokenCacheState.tokenExpiryTime = Date.now() + data.expires_in * 1000;
+        return { access_token: spotifyTokenCacheState.cachedToken, expires_in: data.expires_in };
+      })().finally(() => {
+        spotifyTokenCacheState.inflightTokenPromise = null;
+      });
     }
 
-    cachedToken = data.access_token;
-    // expires_in is in seconds, convert to ms
-    tokenExpiryTime = Date.now() + (data.expires_in * 1000);
-
-    return NextResponse.json({
-      access_token: cachedToken,
-      expires_in: data.expires_in,
-    });
-  } catch {
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    const tokenPayload = await spotifyTokenCacheState.inflightTokenPromise;
+    return NextResponse.json(tokenPayload, { headers: { 'Cache-Control': 'no-store' } });
+  } catch (err: unknown) {
+    const status = (err as { status?: number; name?: string })?.name === 'TimeoutError'
+      ? 504
+      : (err as { status?: number })?.status || 500;
+    const message = status === 429
+      ? 'Upstream rate limit exceeded'
+      : status === 504
+        ? 'Upstream request timed out'
+        : status === 502
+          ? 'Upstream authentication failed'
+          : 'Internal Server Error';
+    return NextResponse.json({ error: message }, { status, headers: { 'Cache-Control': 'no-store' } });
   }
 }
